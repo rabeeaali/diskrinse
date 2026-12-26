@@ -1,0 +1,75 @@
+/* DiskRinse — clear water.
+   The disk is a body of water: blue is what you keep, coral is the silt that
+   can be skimmed off, and aqua is the act of clearing it. Depth is darkness. */
+
+:root {
+  color-scheme: dark;
+
+  /* The sea, floor to surface */
+  --abyss: #040b14;
+  --deep: #071725;
+  --shoal: #0c2a44;
+
+  /* Sheets of glass laid over the water; each one a little brighter */
+  --glass-1: rgba(214, 236, 255, 0.05);
+  --glass-2: rgba(214, 236, 255, 0.085);
+  --glass-3: rgba(214, 236, 255, 0.135);
+  --edge: rgba(214, 236, 255, 0.09);
+  --edge-strong: rgba(214, 236, 255, 0.17);
+  /* Wells are cut into the glass: inputs, tracks, unticked boxes */
+  --well: rgba(2, 10, 20, 0.4);
+  /* Solid panes, for what floats above everything */
+  --pane: #0f2c45;
+  --pane-deep: #0a2035;
+
+  /* Ink */
+  --ink: #f3f9fd;
+  --ink-2: rgba(222, 238, 250, 0.76);
+  --ink-3: rgba(222, 238, 250, 0.54);
+  --ink-4: rgba(222, 238, 250, 0.32);
+
+  /* Meaning */
+  --water: #45c0fb; /* what is on the disk */
+  --water-deep: #0d63c4;
+  --clear: #2ee6c5; /* the action: make it clear */
+  --clear-bright: #7df5e3;
+  --clear-ink: #03302f; /* text on a clear surface */
+  --silt: #ff8157; /* junk */
+  --silt-deep: #ff4d73;
+  --sand: #ffc85c; /* worth a second look */
+  --kelp: #48e3a4; /* freed */
+
+  /* Space: 4px steps */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+
+  /* Corners: nested ones differ by the padding between them */
+  --r-1: 8px;
+  --r-2: 11px;
+  --r-3: 16px;
+  --r-4: 22px;
+
+  --rail-width: 236px;
+
+  --font: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* Every tool has a colour, and wears it everywhere it appears. */
+.tone-aqua { --t1: #3df0cf; --t2: #1a9bea; }
+.tone-coral { --t1: #ff9a62; --t2: #ff4d73; }
+.tone-indigo { --t1: #8fa9ff; --t2: #4d63f2; }
+.tone-green { --t1: #62e58a; --t2: #10ac76; }
+.tone-amber { --t1: #ffcb57; --t2: #ff8a2b; }
+.tone-sky { --t1: #79d6ff; --t2: #1c8fe0; }
+.tone-lime { --t1: #c3ea55; --t2: #63b01f; }
+.tone-violet { --t1: #c3a4ff; --t2: #7d52ee; }

@@ -1,0 +1,1077 @@
+/* Screen by screen. */
+
+/* ── The orb ─────────────────────────────────────────────────────────── */
+
+.orb {
+  position: relative;
+  flex: none;
+}
+
+/* Light pooled under the sphere. */
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(69, 192, 251, 0.55), rgba(69, 192, 251, 0));
+  filter: blur(calc(var(--orb) * 0.11));
+  transform: translateY(15%) scale(1.08);
+  transition: opacity 600ms var(--ease-out);
+}
+
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(72, 227, 164, 0.6), rgba(72, 227, 164, 0));
+  filter: blur(calc(var(--orb) * 0.11));
+  transform: translateY(15%) scale(1.08);
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.orb[data-mode="done"]::before {
+  opacity: 0;
+}
+
+.orb[data-mode="done"]::after {
+  opacity: 1;
+}
+
+.orb canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.orb-label {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-shadow: 0 2px 14px rgba(3, 26, 66, 0.6);
+}
+
+.orb-pct {
+  display: flex;
+  align-items: baseline;
+  font-size: calc(var(--orb) * 0.235);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.orb-pct b {
+  font-weight: inherit;
+}
+
+.orb-pct i {
+  margin-left: 2px;
+  font-size: 0.44em;
+  font-style: normal;
+  letter-spacing: 0;
+  opacity: 0.86;
+}
+
+.orb-label > span {
+  margin-top: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* ── Smart Scan ──────────────────────────────────────────────────────── */
+
+.hub {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  max-width: 1060px;
+  min-height: 100%;
+  margin: 0 auto;
+}
+
+.hub-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 34px;
+}
+
+.hub-lead {
+  min-width: 0;
+}
+
+.hub-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--clear);
+}
+
+.hub-eyebrow .spinner {
+  width: 14px;
+  height: 14px;
+}
+
+.hub-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-top: 4px;
+}
+
+.hub-figure .fig {
+  font-size: 62px;
+  font-weight: 700;
+  font-variant-numeric: normal;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.hub-figure .fig .unit {
+  margin-left: 0.14em;
+  font-size: 0.45em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.hub-label {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.hub-figure.is-freed .fig,
+.hub-figure.is-freed .fig .unit {
+  color: var(--kelp);
+}
+
+.hub-line {
+  max-width: 540px;
+  min-height: 42px;
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  white-space: normal;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.hub-line strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.hub-line .mono {
+  display: block;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+
+.hub-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--s-4);
+}
+
+.hub-actions .btn-lg {
+  height: 50px;
+  padding: 0 26px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hub-actions .btn-quiet {
+  padding: 0 18px;
+  font-weight: 600;
+}
+
+.hub-actions .btn-primary {
+  position: relative;
+  min-width: 190px;
+  overflow: hidden;
+}
+
+/* A slow glint across the one button that matters. */
+.hub-actions .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.6) 50%, transparent 64%);
+  transform: translateX(-120%);
+  animation: glint 4.2s var(--ease-in-out) 1.4s infinite;
+}
+
+@keyframes glint {
+  0%,
+  58% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.hub-actions .btn[data-cleaning] {
+  min-width: 280px;
+}
+
+.hub-fine {
+  margin-top: var(--s-3);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: var(--s-5);
+}
+
+.hub-safe,
+.hub-more {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hub-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 0 4px 10px;
+}
+
+.hub-title h2 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.hub-cards {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: var(--s-3);
+}
+
+.hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 134px;
+  padding: 14px 16px 17px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--glass-1);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  transition: background 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+/* The card's own colour, glowing in from the corner. */
+.hub-card::before {
+  content: "";
+  position: absolute;
+  top: -56px;
+  left: -56px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--t1) 24%, transparent), transparent);
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.hub-card:hover {
+  background: var(--glass-2);
+}
+
+.hub-card:active {
+  transform: scale(0.985);
+}
+
+.hub-card .top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+}
+
+.hub-card .name {
+  margin-top: var(--s-3);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.hub-card > .fig {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.hub-card > .fig.is-blank {
+  color: var(--ink-4);
+}
+
+.hub-card .note {
+  margin-top: 1px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* How this group compares with the largest one. */
+.hub-card .level {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--t1), var(--t2));
+  transform-origin: left;
+  transition: transform 800ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+.hub-card.is-off::before,
+.hub-card.is-off .level {
+  opacity: 0.25;
+}
+
+.hub-card.is-off .tile-icon {
+  filter: saturate(0.25) brightness(0.8);
+}
+
+.hub-card.is-off > .fig {
+  color: var(--ink-3);
+}
+
+.hub-card.is-clear > .fig {
+  color: var(--kelp);
+}
+
+.hub-card.is-clear .level {
+  opacity: 0;
+}
+
+.hub-tick {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--kelp);
+  background: rgba(72, 227, 164, 0.14);
+}
+
+.hub-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.hub-row {
+  flex: 1;
+  grid-template-columns: 30px minmax(0, 1fr) auto 14px;
+  gap: var(--s-3);
+  min-height: 46px;
+  padding: 6px 12px;
+}
+
+.hub-row .name {
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+
+.hub-row .meta {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.hub-row > .fig {
+  font-size: 13.5px;
+}
+
+.hub-row .chev {
+  color: var(--ink-4);
+  transition: transform 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.hub-row:hover .chev {
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+/* ── Junk & caches ───────────────────────────────────────────────────── */
+
+.ledger-row {
+  grid-template-columns: 18px minmax(150px, 1fr) minmax(0, 1.5fr) 90px 84px 14px;
+}
+
+.ledger-row .chev {
+  color: var(--ink-4);
+  transition: transform 200ms var(--ease-out);
+}
+
+.ledger-row.is-open .chev {
+  transform: rotate(90deg);
+}
+
+.ledger-row .lock {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  color: var(--sand);
+}
+
+.ledger-row.is-locked .name {
+  color: var(--ink-2);
+}
+
+.ledger-open > .items {
+  padding: 4px 0;
+  border-top: 1px solid var(--edge);
+  background: var(--well);
+  animation: fade 220ms var(--ease-out);
+}
+
+.item-row {
+  grid-template-columns: 18px minmax(120px, 0.9fr) minmax(0, 1.3fr) 96px 28px 78px;
+  gap: var(--s-3);
+  min-height: 38px;
+  padding: 3px var(--s-4) 3px 48px;
+}
+
+.item-row > .mono {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.item-row > .fig {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.ledger .notice,
+.strip + .notice {
+  margin-bottom: var(--s-2);
+}
+
+/* ── Simulators ──────────────────────────────────────────────────────── */
+
+.sim-row {
+  grid-template-columns: 18px minmax(0, 1fr) 130px 28px 100px 84px;
+}
+
+/* ── Project builds ──────────────────────────────────────────────────── */
+
+.project-row {
+  grid-template-columns: 18px minmax(140px, 0.9fr) minmax(0, 1.3fr) 96px 28px 80px 84px;
+  min-height: 60px;
+}
+
+.row .clip-start {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+}
+
+/* ── Large files ─────────────────────────────────────────────────────── */
+
+.file-row {
+  grid-template-columns: 18px minmax(0, 1fr) auto 150px 28px 84px;
+  min-height: 60px;
+}
+
+/* ── Duplicates ──────────────────────────────────────────────────────── */
+
+.rows.dups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.rows.dups > * + * {
+  border-top: 0;
+}
+
+.dup {
+  overflow: clip;
+  border-radius: var(--r-3);
+  background: var(--glass-1);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.dup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 12px var(--s-4);
+}
+
+.dup-head .name {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.dup-head > .fig {
+  font-size: 14px;
+}
+
+.dup-row {
+  grid-template-columns: 18px minmax(0, 1fr) 64px 150px 28px;
+  min-height: 42px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-top: 1px solid var(--edge);
+}
+
+.dup-row > .clip {
+  display: flex;
+  align-items: baseline;
+}
+
+.dup-row > .clip > :last-child {
+  flex: none;
+  color: var(--ink);
+}
+
+/* ── Disk map ────────────────────────────────────────────────────────── */
+
+.map {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--s-4);
+  min-height: 0;
+}
+
+.map-canvas {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.map-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.map-layer.is-zooming {
+  transition: transform 460ms var(--ease-out), opacity 260ms var(--ease-out);
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* Each top-level folder has a colour; what is inside it wears shades of it. */
+.hue-0 { --hue: #45c0fb; }
+.hue-1 { --hue: #8fa9ff; }
+.hue-2 { --hue: #3df0cf; }
+.hue-3 { --hue: #c3a4ff; }
+.hue-4 { --hue: #62e58a; }
+.hue-5 { --hue: #ffcb57; }
+.hue-6 { --hue: #c3ea55; }
+.hue-7 { --hue: #2bb6c4; }
+.hue-rest { --hue: #8ea3b5; }
+
+.tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--hue) 32%, transparent);
+  transition: filter 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+.tile.is-file {
+  background: color-mix(in srgb, var(--hue) 62%, transparent);
+}
+
+.tile.is-package {
+  background: color-mix(in srgb, var(--hue) 48%, transparent);
+}
+
+.tile.is-rest {
+  background: color-mix(in srgb, var(--hue) 14%, transparent);
+}
+
+.tile.is-outer {
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--hue) 17%, #081a2a);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 30%, transparent);
+}
+
+.tile.is-outer.is-file,
+.tile.is-outer.is-package {
+  background: color-mix(in srgb, var(--hue) 50%, #081a2a);
+}
+
+/* Coral, striped: this can be made again. Opaque, so the folder's own
+   colour underneath does not muddy it. */
+.tile.is-junk,
+.tile.is-outer.is-junk {
+  --hue: var(--silt);
+  background-color: color-mix(in srgb, var(--silt) 58%, #1b1a2a);
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0 5px, transparent 5px 10px);
+}
+
+.tile.is-outer.is-junk {
+  background-color: color-mix(in srgb, var(--silt) 30%, #0d1826);
+}
+
+.tile.is-junk.is-rest {
+  background-color: color-mix(in srgb, var(--silt) 42%, #1b1a2a);
+}
+
+.tile.is-dir {
+  cursor: pointer;
+}
+
+.tile.is-dir:hover {
+  filter: brightness(1.18);
+}
+
+.tile.is-outer.is-hot {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.tile-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+  height: 18px;
+  padding: 0 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.88);
+  pointer-events: none;
+}
+
+.tile.is-outer > .tile-label {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 11.5px;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.tile-label .fig {
+  font-size: 0.95em;
+  color: var(--ink-2);
+}
+
+.map-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: 0;
+}
+
+.map-total {
+  flex: none;
+  padding: 14px var(--s-4);
+  border-radius: var(--r-3);
+  background: var(--glass-1);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.map-total > .fig {
+  display: block;
+  margin-top: 2px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rows.map-rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.map-row {
+  grid-template-columns: 10px minmax(0, 1fr) 46px 66px;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 12px;
+}
+
+.map-row > span:empty {
+  display: none;
+}
+
+.map-row.is-link {
+  cursor: pointer;
+}
+
+.map-row.is-hot {
+  background: var(--glass-2);
+}
+
+.map-row .name {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.map-row > .fig {
+  font-size: 12.5px;
+}
+
+/* Tools float over the bar instead of pushing the name around. */
+.map-row .hover-tools {
+  position: absolute;
+  top: 50%;
+  right: 84px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--pane);
+  box-shadow: inset 0 0 0 1px var(--edge-strong);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.map-row:hover .hover-tools {
+  pointer-events: auto;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--hue);
+}
+
+.swatch.is-junk {
+  background: var(--silt);
+}
+
+/* ── Applications ────────────────────────────────────────────────────── */
+
+.apps {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  min-height: 0;
+}
+
+.apps.has-inspector {
+  grid-template-columns: minmax(0, 1fr) 368px;
+}
+
+.apps-list {
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: var(--r-3);
+}
+
+.app-row {
+  grid-template-columns: 30px minmax(0, 1fr) 150px 84px;
+  cursor: pointer;
+}
+
+.has-inspector .app-row {
+  grid-template-columns: 30px minmax(0, 1fr) 84px;
+}
+
+.has-inspector .app-row > .meta {
+  display: none;
+}
+
+.app-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border-radius: 24%;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--glass-3);
+}
+
+.app-icon:has(img) {
+  background: none;
+}
+
+.app-icon img {
+  width: 100%;
+  height: 100%;
+}
+
+.inspector {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--glass-1);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.inspector.is-new {
+  animation: inspector-in 320ms var(--ease-out) backwards;
+}
+
+@keyframes inspector-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+.inspector-head {
+  display: grid;
+  flex: none;
+  grid-template-columns: 52px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 18px var(--s-4) 14px;
+}
+
+.inspector-head .app-icon {
+  font-size: 22px;
+}
+
+.inspector-head h2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.inspector .facts {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0 var(--s-4);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--edge);
+}
+
+.inspector .fact {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #0a2135;
+}
+
+.inspector .fact .meta {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* Facts and leftovers scroll together; the head and the button stay put. */
+.inspector-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: var(--s-4);
+  overflow-y: auto;
+  /* What scrolls on thins out before the button instead of being cut. */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+}
+
+.inspector .group-head {
+  padding: 16px 20px 8px;
+}
+
+.inspector-scroll > .pad {
+  padding: 4px 20px;
+}
+
+.rows.leftovers {
+  margin: 0 var(--s-3);
+  border-radius: 12px;
+  background: var(--well);
+}
+
+.rows.leftovers + .rows.leftovers {
+  margin-top: var(--s-2);
+}
+
+/* The line that names a kind: tick the lot, or fold it away. */
+.left-kind {
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 0 0 12px;
+}
+
+.left-fold {
+  display: grid;
+  /* The same last two columns as a row below, so the sizes line up. */
+  grid-template-columns: minmax(0, auto) 1fr auto 24px;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: 0 12px 0 0;
+  text-align: left;
+}
+
+.left-fold .eyebrow {
+  font-size: 12.5px;
+}
+
+.left-fold > .fig {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.left-fold > svg {
+  justify-self: center;
+  color: var(--ink-3);
+  transition: transform 180ms var(--ease-out);
+}
+
+.left-kind.is-open .left-fold > svg {
+  transform: rotate(90deg);
+}
+
+.left-fold:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--clear);
+  outline-offset: -2px;
+}
+
+.left-row {
+  grid-template-columns: 18px minmax(0, 1fr) auto 24px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.left-row > .fig {
+  font-size: 12.5px;
+}
+
+.left-name {
+  font-weight: 550;
+}
+
+.left-place {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+}
+
+/* Outside the home folder: removing it takes a password. */
+.left-place.is-outside {
+  color: var(--sand);
+}
+
+.left-row .icon-btn {
+  width: 24px;
+  height: 24px;
+}
+
+/* What macOS keeps closed until Full Disk Access is on: there to be seen,
+   not to be ticked. The mark stands where the size would. */
+.left-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--sand);
+}
+
+.left-row.is-locked .left-name {
+  color: var(--ink-2);
+}
+
+/* The one thing to do about them, said once above the list. */
+.left-notice {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px 10px;
+  margin: 0 var(--s-3) var(--s-2);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.left-notice > svg {
+  margin-top: 1px;
+}
+
+.left-notice > .btn {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.left-doubt {
+  padding: 0 20px 10px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.rows.leftovers.is-doubt {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.inspector-head .lead h2 {
+  flex: 0 1 auto;
+}
+
+.inspector-foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding: 14px var(--s-4) var(--s-4);
+}
+
+.inspector-foot .btn {
+  width: 100%;
+}
+
+.foot-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-wrap: pretty;
+}

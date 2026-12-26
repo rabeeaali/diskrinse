@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>DiskRinse</title>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/views.css" />
+  </head>
+  <body>
+    <div class="sea" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="drag-strip" data-tauri-drag-region></div>
+    <div class="app is-booting">
+      <aside class="rail" id="rail"></aside>
+      <main class="stage" id="stage"></main>
+    </div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
