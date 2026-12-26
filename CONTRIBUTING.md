@@ -19,7 +19,8 @@ public issue. Follow [SECURITY.md](SECURITY.md) instead.
 
 ## Working on the code
 
-The [README](README.md) covers building and running. While you work:
+You need macOS 12 or later, [Rust](https://rustup.rs) (stable) and the Xcode
+Command Line Tools (`xcode-select --install`). While you work:
 
 - `cargo run -p diskrinse` opens the app from source.
 - `python3 -m http.server 4173 --directory ui` serves the interface alone, on
