@@ -2,6 +2,11 @@
 
 Find and clear what is filling your Mac.
 
+**[Download the latest version](https://github.com/rabeeaali/diskrinse/releases/latest/download/DiskRinse.dmg)**
+for macOS 12 or later on Apple silicon. Open the disk image and drag DiskRinse
+to Applications. It is not notarized by Apple, so macOS blocks the first
+launch until you allow it under System Settings → Privacy & Security.
+
 ![The DiskRinse window after a scan: 110.9 GB ready to clean, with what is safe to remove on one side and what is worth a look on the other](docs/screenshot.webp)
 
 DiskRinse is a free, open-source disk cleaner for macOS. One scan measures
